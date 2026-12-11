@@ -1,0 +1,93 @@
+version(1);
+
+project_name = "Zonal HIL - Test";
+
+patterns = {
+	"*.c",
+	"*.cpp",
+	"*.ds",
+	"*.h",
+	"*.bat",
+	"*.sh",
+	"*.4coder",
+};
+
+blacklist_patterns = {
+	".*",
+};
+
+load_paths = {
+	{
+		{ {"."}, .recursive = true, .relative = true }, .os = "win"
+	},
+};
+
+command_list = {
+	{
+		.name = "build",
+		.out = "*compilation*",
+		.footer_panel = true,
+		.save_dirty_files = true,
+		.cursor_at_end = false,
+		.cmd = {		
+			{ "build.bat", .os = "win" },
+		},
+	},
+	{
+		.name = "lint",
+		.out = "*compilation*",
+		.footer_panel = true,
+		.save_dirty_files = true,
+		.cursor_at_end = false,
+		.cmd = {		
+			{ "build.bat lint", .os = "win" },
+		},
+	},
+	{
+		.name = "clean",
+		.out = "*compilation*",
+		.footer_panel = true,
+		.save_dirty_files = false,
+		.cursor_at_end = false,
+		.cmd = {		
+			{ "clean.bat", .os = "win" },
+		},
+	},
+	{
+		.name = "release",
+		.out = "*compilation*",
+		.footer_panel = true,
+		.save_dirty_files = true,
+		.cursor_at_end = false,
+		.cmd = {		
+			{ "build.bat release", .os = "win" },
+		},
+	},
+	{
+		.name = "flash",
+		.out = "*compilation*",
+		.footer_panel = true,
+		.save_dirty_files = true,
+		.cursor_at_end = false,
+		.cmd = {
+			{ "flash.bat", .os = "win" },
+		},
+	},
+{
+		.name = "run",
+		.out = "*compilation*",
+		.footer_panel = true,
+		.save_dirty_files = false,
+		.cursor_at_end = false,
+		.cmd = {
+			{ "run.bat", .os = "win" },
+		},
+	},
+};
+
+fkey_command[1] = "build";
+fkey_command[2] = "lint";
+fkey_command[3] = "clean";
+fkey_command[4] = "release";
+fkey_command[5] = "flash"; 
+fkey_command[6] = "run"; 

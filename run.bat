@@ -1,0 +1,1 @@
+arm-none-eabi-objdump -s -d build/zonal_ecu.elf
